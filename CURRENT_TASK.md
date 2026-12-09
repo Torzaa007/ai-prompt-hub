@@ -1,58 +1,57 @@
 # CURRENT_TASK — AI Prompt Hub
-อัปเดตล่าสุด: 2026-12-08
+อัปเดตล่าสุด: 2026-12-09
 
-## สถานะ
-- [x] Figma: เพิ่มส่วน body ในหน้า Work Detail (Light/Dark), สร้างหน้า 404 — Light (accent + Display มีอยู่แล้วในไฟล์)
-- [x] สร้างโปรเจกต์ Next.js 16.5 + Tailwind v4 + papaparse + next-themes (ติดตั้งใน node_modules ของโปรเจกต์)
-- [x] เขียนโค้ดครบทุกหน้า (Home, Works, Detail, About, 404) + API revalidate + sitemap/robots
-- [x] build / tsc / eslint ผ่าน; ทดสอบด้วย curl: redirect `/`, 404 จริง (slug ผิด + path ผิด), API 401, hreflang, JSON-LD, og:image ทุกหน้า
-- [x] favicon `app/icon.svg`, รูปแชร์สำรอง `app/[locale]/opengraph-image.tsx` (อังกฤษ — ฟอนต์ OG ไม่มีไทย), ลบไฟล์ template ใน `public/`
-- [x] แก้ dev overlay: Insight params → `instant = false` ในหน้า Detail; Console Error script ของ next-themes → `scriptProps` ใน Providers; ซ่อนปุ่ม N → `devIndicators: false`
-- [x] แปลงคลัง 200 prompt (ภาพ 100 + วิดีโอ 100) → `sheet-template/works.csv`
-      - slug `img-001…img-100`, `vid-001…vid-100`; featured = img-001, vid-001, img-031; date ทุกแถว 2026-12-07; aspect 9:16
-      - ไม่มี env → เว็บอ่าน `sheet-template/works.csv` เอง (localhost); ถ้าอ่านไม่ได้ใช้ `lib/sample-data.ts`
-      - สคริปต์แปลง: `F:\Temp\claude\s\005703575920\scratchpad\convert-library.cjs` (scratchpad อาจถูกล้าง)
-      - ไฟล์ต้นฉบับ: `C:\Users\LOQ\Downloads\คลัง_200_Prompt_…(Prompt ภาพ 100) (1).csv` และ `(Prompt วิดีโอ 100).csv`
-- [x] 2026-12-07 ลบส่วน "ผลงานเด่น" หน้า Home; ซ่อนสถิติ Tools ถ้าไม่มีชื่อเครื่องมือ
-- [x] 2026-12-08 เปลี่ยนเนื้อหาเป็นชีต MonAff 7 แถว (V0001–V0007) ไม่ใช้รูป/วิดีโอแล้ว → ลิงก์ไปโพสต์ต้นทาง
-      - คอลัมน์ใหม่ `source_url` (คลิป FB) + `page_url` (เพจ); การ์ดมีลิงก์ "ดูต้นทาง ↗", หน้า Detail มีปุ่ม "ดูคลิปต้นทาง / ไปที่เพจ"
-      - การ์ดไม่มีรูป → แสดงต้น prompt แทน
-      - คลัง 200 เดิมสำรองที่ `sheet-template/_backup-200-prompts.csv`; สคริปต์แปลง `scratchpad/convert-monaff.cjs`
-      - 2026-12-09 รับ MonAff ver ใหม่: V0004 แก้ prompt + ลิงก์แล้ว (tags warehouse, best-seller); ยังสะกด "ชวัญ", "ปฎิทิน" ตามต้นฉบับ
-      - อัปเดต: รัน convert-monaff.cjs <csv> <project> แล้ว merge.cjs <project> (รวมกับ _backup-200-prompts.csv)
-- [x] 2026-12-09 การ์ดใหม่: ชื่อขึ้นก่อน → กล่อง prompt (ไม่มีป้ายทับ) → ปุ่ม "ดูคลิปต้นทาง ↗" + "คัดลอก prompt"
-- [x] 2026-12-09 รวมข้อมูล 207 แถว = MonAff 7 (มี source_url, ขึ้นก่อนเพราะวันที่ใหม่กว่า) + คลัง 200 เดิม (ไม่มีลิงก์ต้นทาง); หัวข้อ About เปลี่ยนเป็น "บริการที่มี"
-- [x] 2026-12-09 เว็บเป็นแหล่งรวม prompt ไม่รับทำงาน: แก้ข้อความ contact band, ปุ่ม "ติดต่อเรา", bio + services ใน profile.csv/sample-data
-- [x] 2026-12-09 ตัดช่องทางติดต่อทั้งหมด (แถบติดต่อหน้าแรก, ส่วน Contact + ปุ่มใน About, ลิงก์ใน Footer, แถว email/line/youtube/instagram/facebook/x ใน profile); ตัด CV; ซ่อนกรอบรูป About เมื่อไม่มี avatar_url
-- [x] 2026-12-09 headline/intro แบบ A (แก้ในชีตแล้ว + template + OG image)
-- [x] 2026-12-09 ลูกเล่น/transition (CSS ล้วน ไม่เพิ่ม package): fade เปลี่ยนหน้า (template.tsx), หัวข้อไล่ขึ้นทีละบรรทัด (.stagger), เลื่อนแล้วโผล่ (.reveal), แถบความคืบหน้าบนสุด, header ติดบน+เบลอ, hover การ์ด (ขอบเข้ม+เส้น accent), ลูกศรปุ่มขยับ, ปุ่มคัดลอกเด้ง+เครื่องหมายถูก, ปิดทั้งหมดเมื่อ reduce motion
-- [x] 2026-12-09 หน้าผลงานทั้งหมดเป็นรายการแถวเดียว (components/WorkRow.tsx): ประเภท | ชื่องาน | ดูคลิปต้นทาง | คัดลอก prompt; โหลดเพิ่มทีละ 20; หน้าแรก/ผลงานที่เกี่ยวข้องยังเป็นการ์ด
-- [ ] ผู้ใช้ตรวจหน้าตาที่ http://localhost:3000 แล้วส่งจุดแก้ (ผมยังไม่ได้เห็นหน้าจริง)
-- [ ] ผู้ใช้บอกชื่อเครื่องมือ AI ที่ใช้ → เติมคอลัมน์ `tool` / `tool_version` ทั้ง 200 แถว
-- [ ] รูปโปรไฟล์ (รูปผลงานไม่ใช้แล้ว)
-- [ ] profile จริง: ชื่อ, headline, intro (ยังพูดถึง "ผลงาน/เครื่องมือ"), bio, services
-- [x] 2026-12-09 Google Sheet สร้างแล้ว (แท็บ works gid=1841218395, profile gid=486793710) → ลิงก์ CSV อยู่ใน `.env.local`; ตรวจแล้วข้อมูลชีตตรงกับ works.csv 207 แถว; build อ่านจากชีตได้
-      - จากนี้แก้ข้อมูลที่ชีตเท่านั้น (sheet-template/ เป็นแค่ต้นแบบ)
-- [ ] Commit + GitHub (รอผู้ใช้สั่ง) → Deploy Vercel (ต้องตั้ง env 4 ตัว; บน Vercel ไม่มี env = ไม่มีข้อมูลที่อัปเดตได้)
-- [ ] ตรวจ 360/768/1440 + Lighthouse (เป้า 90/95/95) หลัง deploy
+## ภาพรวมตอนนี้
+- **เว็บจริง:** https://ai-prompt-hub-iota.vercel.app (Vercel, deploy อัตโนมัติเมื่อ push)
+- **โค้ด:** GitHub `Torzaa007/ai-prompt-hub` (Private), branch `master`
+- **ข้อมูล:** Google Sheet `1MT6mLFncDJ0cOqTkkT64FqqUmwthe_PkAn3D6Ih2fa8`
+  - แท็บ `works` (gid=1841218395) 207 แถว, แท็บ `profile` (gid=486793710)
+  - แก้ข้อมูลที่ชีตเท่านั้น → เว็บอัปเดตเองใน ~5 นาที หรือเปิด `/api/revalidate?secret=…` (รหัสอยู่ใน Vercel env)
+  - `sheet-template/` เป็นแค่ต้นแบบ ไม่ต้องแก้แล้ว
+- **Env (Vercel Production):** `SHEET_WORKS_CSV_URL`, `SHEET_PROFILE_CSV_URL`, `REVALIDATE_SECRET` (Secret), `NEXT_PUBLIC_SITE_URL` (Config) — local อยู่ใน `.env.local` (ไม่ commit)
+- **ขั้นตอนแก้โค้ด:** แก้ → `npm run build` ผ่าน → commit → `git push` → Vercel deploy เอง
+
+## เนื้อหา
+- 207 prompt = MonAff 7 ตัว (V0001–V0007 มี `source_url` คลิป FB + `page_url` เพจ) + คลังเดิม 200 ตัว (img-001…, vid-001… ไม่มีลิงก์ต้นทาง)
+- ไม่ใช้รูป/วิดีโอบนเว็บ → ลิงก์ไปโพสต์ต้นทางแทน
+- คำที่ใช้บนเว็บ: "Prompt" ทั้งหมด (ไม่ใช้ "ผลงาน/Works"); URL ยังเป็น `/works` (ผู้ใช้ยืนยันไม่เปลี่ยน)
+- ข้อมูลที่ยังไม่สมบูรณ์ (ไม่บังคับ): V0001–V0007 ไม่มี `title_en`, `body_th`; V0001/V0004 ไม่มี category; สะกด "ชวัญ", "ปฎิทิน" ตามต้นฉบับ; `date` เป็นวันที่นำเข้า
+
+## หน้าตา / ฟีเจอร์ที่ทำแล้ว
+- หน้าแรก: Hero (headline/intro แบบ A จากชีต) + สถิติ + Prompt ล่าสุด 6 การ์ด (ไม่มีส่วนผลงานเด่น ไม่มีแถบติดต่อ)
+- Prompt ทั้งหมด (`/works`): รายการแถวเดียว `components/WorkRow.tsx` = ประเภท | ชื่อ | ดูคลิปต้นทาง ↗ | คัดลอก prompt; ค้นหา/กรอง/เรียง; โหลดเพิ่มทีละ 20; ตัวกรอง Tool ซ่อนเอง (ไม่มีข้อมูล)
+- การ์ด (หน้าแรก, Prompt ที่เกี่ยวข้อง): ชื่อขึ้นก่อน → กล่องต้น prompt → ปุ่มดูคลิปต้นทาง + คัดลอก
+- รายละเอียด: ปุ่มดูคลิปต้นทาง / ไปที่เพจ, กล่อง prompt + คัดลอก, prev/next, Prompt ที่เกี่ยวข้อง, JSON-LD
+- About: bio + บริการที่มี (ไม่มีช่องทางติดต่อ ไม่มี CV; กรอบรูปซ่อนจนกว่าจะใส่ `avatar_url`)
+- Footer: ลิขสิทธิ์อย่างเดียว
+- Motion (CSS ล้วน ท้าย `app/globals.css`): fade เปลี่ยนหน้า (`app/[locale]/template.tsx`), `.stagger`, `.reveal` (scroll-driven), แถบ progress บนสุด, header sticky+blur, hover การ์ด/แถว, ปุ่มคัดลอกเด้ง+✓; ปิดเมื่อ reduce motion
+- `text-wrap: pretty/balance` กันคำไทยค้างบรรทัด
+
+## งานที่เหลือ
+- [ ] ผู้ใช้ตรวจหน้าตาบนเว็บจริง (มือถือ + คอม) แล้วส่งจุดแก้ — ผมยังไม่เคยเห็นหน้าจริงด้วยตา
+- [ ] ตรวจ Lighthouse (เป้า 90/95/95) + responsive 360/768/1440
+- [ ] (ถ้าต้องการ) `avatar_url` โลโก้/รูปประจำเว็บ
+- [ ] (ถ้าต้องการ) ต่อท้ายลิงก์ต้นทางตอนคัดลอก prompt — ยังไม่ได้คำตอบ
+- [ ] (ถ้าต้องการ) โดเมนของตัวเอง → ต้องเปลี่ยน `NEXT_PUBLIC_SITE_URL` + Redeploy
 
 ## การตัดสินใจ (จากผู้ใช้)
-- type อิงคลัง CSV: image / video (+ text ตามบรีฟ) ตัด Music/Suno
-- รองรับสื่อแนวตั้ง 9:16: คอลัมน์ `aspect` + YouTube Shorts = แนวตั้งอัตโนมัติ
-- ทำเพิ่มจาก Figma: Sort ใหม่/เก่า (`?sort=old`), โหลดเพิ่มทีละ 9, ผลงานที่เกี่ยวข้อง 3 ชิ้น
-- ปิดปุ่ม dev N ในโปรเจกต์ (ทาง 2)
-- ใช้คลัง 200 prompt เป็นเนื้อหา แบบใส่ทั้งหมดแล้วทยอยเติมรูป (ทางเลือก C)
+- type: image / video (+ text) ตัด Music
+- ไม่ใช้รูป/วิดีโอ ลิงก์ไปต้นทางแทน; รวม 207 ตัว (7 ใหม่ + 200 เดิม)
+- เว็บเป็นแหล่งรวม prompt: ไม่มีช่องทางติดต่อ, ไม่มี CV, ไม่บอกว่า "ไม่รับทำงาน"
+- ไม่ใส่ชื่อเครื่องมือ AI
+- ใช้คำว่า Prompt ทั้งเว็บ แต่ URL `/works` เหมือนเดิม
+- ปิดปุ่ม dev N (`devIndicators: false`)
 
 ## ค่าที่ผมเลือกเอง (ผู้ใช้ยังไม่ได้ยืนยัน)
-- เลือกหลายแท็ก = ต้องมีครบทุกแท็ก (AND), URL `?tag=a,b`
-- เบราว์เซอร์ภาษาอื่น → `/th` (ตามบรีฟ)
-- ผลงานที่เกี่ยวข้อง: tool เดียวกัน +2, แท็กซ้ำ +1 ต่อแท็ก
-- ปุ่มหน้าแรก "เกี่ยวกับเรา" (Figma เขียน "เกี่ยวกับผม")
+- เลือกหลายแท็ก = AND, URL `?tag=a,b`
+- เบราว์เซอร์ภาษาอื่น → `/th`
+- Prompt ที่เกี่ยวข้อง: tool เดียวกัน +2, แท็กซ้ำ +1 ต่อแท็ก
+- category/tags ของ V0001–V0007 เดาจากเนื้อหา prompt
 
 ## หมายเหตุเทคนิค
 - Next 16.5: `proxy.ts` (แทน middleware), Cache Components (`'use cache'` + cacheLife 300s + cacheTag works/profile); อ่าน docs ใน `node_modules/next/dist/docs/` ก่อนแก้
-- ข้อมูลทั้งหมดผ่าน `lib/sheets.ts` ที่เดียว
-- หน้า Works ส่ง prompt ทั้ง 200 ไปเบราว์เซอร์ (ใช้ค้นหา/คัดลอก) ~22KB gzip; HTML สำรองวาดแค่ 9 การ์ดแรก
-- ถ้าดึงชีตไม่ได้ ใช้ข้อมูลรอบล่าสุดใน memory ของ instance (บน Vercel อาจว่างถ้า instance ใหม่)
+- ข้อมูลทั้งหมดผ่าน `lib/sheets.ts` ที่เดียว (คอลัมน์ใหม่ `source_url`, `page_url`)
+- Figma (อ้างอิงดีไซน์เดิม): https://www.figma.com/design/xOO94brqI8T2uq9wfLUx9Y
+- สคริปต์แปลงข้อมูลอยู่ใน scratchpad (อาจถูกล้าง — ไม่จำเป็นแล้วเพราะข้อมูลอยู่ในชีต): `convert-monaff.cjs`, `merge.cjs`, `check.cjs`
 - Node local 20.16 < 20.19 ที่ ESLint 10 ต้องการ (แค่คำเตือน) แนะนำ Node 22 LTS
-- dev server: `npm run dev` → http://localhost:3000
+- dev server: `npm run dev` → http://localhost:3000 (เปิดใหม่ทุกครั้งที่แก้ `.env.local`)
