@@ -50,6 +50,17 @@
   ::after {
     border-radius: 0 !important;
   }
+  /* Avoid a lone short word (e.g. "มี") on the last line of paragraphs; headings share line lengths evenly */
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
   html {
     background: var(--bg);
     color: var(--text);
