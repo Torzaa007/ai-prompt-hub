@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "AI Prompt Hub",
-    "description": "คลังผลงาน AI พร้อม prompt เครื่องมือ และค่าตั้งค่าที่ใช้จริง คัดลอกไปลองต่อได้ทันที"
+    "description": "รวม prompt ภาพและวิดีโอสำหรับขายสินค้าออนไลน์ คัดลอกไปใช้กับสินค้าของคุณได้ทันที"
   },
   "nav": {
     "home": "หน้าแรก",
@@ -24,11 +24,11 @@
     "seeAll": "ดูทั้งหมด →"
   },
   "works": {
-    "kicker": "Archive — {count} works",
-    "title": "ผลงานทั้งหมด",
-    "intro": "ค้นหาจากชื่อผลงาน แท็ก หรือข้อความใน prompt แล้วกรองตามประเภทและเครื่องมือ AI ที่ใช้",
-    "searchPlaceholder": "ค้นหาชื่อผลงาน แท็ก หรือคำใน prompt",
-    "searchLabel": "ค้นหาผลงาน",
+    "kicker": "Archive — {count} prompts",
+    "title": "Prompt ทั้งหมด",
+    "intro": "ค้นหาจากชื่อ แท็ก หรือข้อความใน prompt แล้วกรองตามประเภท",
+    "searchPlaceholder": "ค้นหาชื่อ แท็ก หรือคำใน prompt",
+    "searchLabel": "ค้นหา prompt",
     "sort": "Sort",
     "newest": "ใหม่ล่าสุด ↓",
     "oldest": "เก่าที่สุด ↑",
@@ -38,7 +38,7 @@
     "all": "All",
     "showing": "Showing {shown} of {total}",
     "clear": "ล้างตัวกรอง",
-    "empty": "ไม่พบผลงานที่ตรงกับเงื่อนไข ลองลบคำค้นหรือตัวกรองบางอัน",
+    "empty": "ไม่พบ prompt ที่ตรงกับเงื่อนไข ลองลบคำค้นหรือตัวกรองบางอัน",
     "loadMore": "โหลดเพิ่ม ({count})"
   },
   "types": {

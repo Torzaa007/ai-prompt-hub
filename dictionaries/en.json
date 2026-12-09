@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "AI Prompt Hub",
-    "description": "AI work with the exact prompts, tools and settings used — copy any prompt and try it yourself."
+    "description": "Image and video prompts for selling products online. Copy one and use it with your own product."
   },
   "nav": {
     "home": "Home",
@@ -24,11 +24,11 @@
     "seeAll": "View all →"
   },
   "works": {
-    "kicker": "Archive — {count} works",
-    "title": "All works",
-    "intro": "Search titles, tags or prompt text, then filter by type and AI tool.",
+    "kicker": "Archive — {count} prompts",
+    "title": "All prompts",
+    "intro": "Search titles, tags or prompt text, then filter by type.",
     "searchPlaceholder": "Search titles, tags or prompt text",
-    "searchLabel": "Search works",
+    "searchLabel": "Search prompts",
     "sort": "Sort",
     "newest": "Newest ↓",
     "oldest": "Oldest ↑",
@@ -38,7 +38,7 @@
     "all": "All",
     "showing": "Showing {shown} of {total}",
     "clear": "Clear filters",
-    "empty": "No works match. Try removing the search text or some filters.",
+    "empty": "No prompts match. Try removing the search text or some filters.",
     "loadMore": "Load more ({count})"
   },
   "types": {
