@@ -5,22 +5,20 @@
   },
   "nav": {
     "home": "Home",
-    "works": "Works",
+    "works": "Prompts",
     "about": "About",
     "skip": "Skip to content",
     "switchLang": "Switch to Thai",
     "toggleTheme": "Toggle dark/light theme"
   },
   "home": {
-    "viewAll": "Browse all works",
+    "viewAll": "Browse all prompts",
     "aboutMe": "About",
-    "statWorks": "Works",
+    "statWorks": "Prompts",
     "statTools": "Tools",
     "statUpdated": "Updated",
-    "featuredLabel": "Selected work",
-    "featuredTitle": "Featured",
     "latestLabel": "Latest",
-    "latestTitle": "Latest work",
+    "latestTitle": "Latest prompts",
     "seeAll": "View all →"
   },
   "works": {
@@ -56,7 +54,7 @@
     "sourceNote": "See the clip made with this prompt on the original post",
     "sourceVideo": "Watch original",
     "sourcePage": "Visit page",
-    "about": "About this work",
+    "about": "About this prompt",
     "prompt": "Prompt",
     "negative": "Negative prompt",
     "copy": "Copy",
@@ -78,7 +76,7 @@
     "previous": "← Previous",
     "next": "Next →",
     "relatedLabel": "Related",
-    "relatedTitle": "Related work",
+    "relatedTitle": "Related prompts",
     "play": "Play video",
     "videoNote": "{provider} · loads when played"
   },
@@ -90,9 +88,9 @@
   "notFound": {
     "label": "Error 404",
     "title": "Page not found",
-    "body": "The link may be mistyped, or this work was hidden or moved. Go back home or search all works.",
+    "body": "The link may be mistyped, or this prompt was hidden or moved. Go back home or search all prompts.",
     "home": "Back to home",
-    "works": "Browse all works"
+    "works": "Browse all prompts"
   },
   "footer": {
     "tagline": "Prompts free to use"

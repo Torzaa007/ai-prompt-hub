@@ -5,22 +5,20 @@
   },
   "nav": {
     "home": "หน้าแรก",
-    "works": "Works",
+    "works": "Prompts",
     "about": "About",
     "skip": "ข้ามไปยังเนื้อหา",
     "switchLang": "เปลี่ยนเป็นภาษาอังกฤษ",
     "toggleTheme": "สลับธีมมืด/สว่าง"
   },
   "home": {
-    "viewAll": "ดูผลงานทั้งหมด",
+    "viewAll": "ดู Prompt ทั้งหมด",
     "aboutMe": "เกี่ยวกับเรา",
-    "statWorks": "Works",
+    "statWorks": "Prompts",
     "statTools": "Tools",
     "statUpdated": "Updated",
-    "featuredLabel": "Selected work",
-    "featuredTitle": "ผลงานเด่น",
     "latestLabel": "Latest",
-    "latestTitle": "ผลงานล่าสุด",
+    "latestTitle": "Prompt ล่าสุด",
     "seeAll": "ดูทั้งหมด →"
   },
   "works": {
@@ -56,7 +54,7 @@
     "sourceNote": "ดูคลิปที่สร้างจาก prompt นี้ได้ที่โพสต์ต้นฉบับ",
     "sourceVideo": "ดูคลิปต้นทาง",
     "sourcePage": "ไปที่เพจ",
-    "about": "เกี่ยวกับผลงาน",
+    "about": "เกี่ยวกับ prompt นี้",
     "prompt": "Prompt",
     "negative": "Negative prompt",
     "copy": "Copy",
@@ -78,7 +76,7 @@
     "previous": "← Previous",
     "next": "Next →",
     "relatedLabel": "Related",
-    "relatedTitle": "ผลงานที่เกี่ยวข้อง",
+    "relatedTitle": "Prompt ที่เกี่ยวข้อง",
     "play": "เล่นวิดีโอ",
     "videoNote": "{provider} · โหลดเมื่อกดเล่น"
   },
@@ -90,9 +88,9 @@
   "notFound": {
     "label": "Error 404",
     "title": "ไม่พบหน้าที่คุณต้องการ",
-    "body": "ลิงก์อาจพิมพ์ผิด หรือผลงานนี้ถูกซ่อนหรือย้ายไปแล้ว ลองกลับไปหน้าแรกหรือค้นหาในหน้าผลงานทั้งหมด",
+    "body": "ลิงก์อาจพิมพ์ผิด หรือ prompt นี้ถูกซ่อนหรือย้ายไปแล้ว ลองกลับไปหน้าแรกหรือค้นหาในหน้า Prompt ทั้งหมด",
     "home": "กลับหน้าแรก",
-    "works": "ดูผลงานทั้งหมด"
+    "works": "ดู Prompt ทั้งหมด"
   },
   "footer": {
     "tagline": "Prompts free to use"
