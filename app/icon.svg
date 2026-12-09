@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Square mark from the header logo; colors follow the browser's light/dark theme -->
+  <style>
+    .bg { fill: #141414; } .mark { fill: #F6F5F2; }
+    @media (prefers-color-scheme: dark) { .bg { fill: #ECECEA; } .mark { fill: #0F0F10; } }
+  </style>
+  <rect class="bg" width="32" height="32"/>
+  <rect class="mark" x="9" y="9" width="14" height="14"/>
+</svg>

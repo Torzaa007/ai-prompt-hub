@@ -1,26 +1,312 @@
 @import "tailwindcss";
 
+/* dark: variant follows the .dark class set by next-themes (rarely needed — colors are variables) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens (brief: one set of CSS variables, light + dark) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --text: #141414;
+  --muted: #5e5e5a;
+  --border: #d9d7d0;
+  --accent: #1e3a8a;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0f0f10;
+  --surface: #17171a;
+  --text: #ececea;
+  --muted: #9b9b96;
+  --border: #2c2c30;
+  --accent: #8ea6ff;
+  color-scheme: dark;
+}
+
+/* Remove every radius and shadow utility: the design has square corners and no shadows */
+@theme {
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  /* Mono has no Thai glyphs → fall back to Plex Sans Thai for Thai text */
+  --font-sans: var(--font-plex-thai), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), var(--font-plex-thai), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-radius: 0 !important;
+  }
+  html {
+    background: var(--bg);
+    color: var(--text);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 28px;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--text);
+    color: var(--bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input[type="search"] {
+    appearance: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* ---------- Type scale (brief table; Thai needs line-height ≥ 1.4) ---------- */
+@utility text-display {
+  font-size: 36px;
+  line-height: 46px;
+  font-weight: 600;
+  @media (width >= 48rem) {
+    font-size: 56px;
+    line-height: 68px;
+  }
+}
+@utility text-h1 {
+  font-size: 32px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) {
+    font-size: 40px;
+    line-height: 52px;
+  }
+}
+@utility text-h2 {
+  font-size: 28px;
+  line-height: 38px;
+  font-weight: 600;
+}
+@utility text-h3 {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 500;
+}
+@utility text-body {
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 400;
+}
+@utility text-small {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+@utility text-ui {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+@utility text-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility text-code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+/* ---------- Layout ---------- */
+@utility container-x {
+  width: 100%;
+  max-width: calc(1200px + 160px);
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 80px;
+  }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding-inline: 20px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    border: 1px solid var(--text);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms, transform 100ms;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  /* ↗ / → inside a button nudges on hover */
+  .btn .arrow {
+    display: inline-block;
+    transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+  .btn[data-copied="true"] {
+    animation: pop 300ms ease-out;
+  }
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--text);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+  }
+  .btn-secondary:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding-inline: 12px;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 150ms, background-color 150ms, color 150ms;
+  }
+  .chip:hover {
+    border-color: var(--text);
+  }
+  .chip[aria-pressed="true"],
+  .chip[data-selected="true"] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+  .link-underline {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 150ms;
+  }
+  .link-underline:hover {
+    text-decoration-color: var(--accent);
+  }
+}
+
+/* ---------- Motion ----------
+   Small, quick and calm (editorial look). Everything is switched off for "reduce motion" users at the bottom.
+   - .page-enter : each page fades in on navigation (app/[locale]/template.tsx)
+   - .stagger    : direct children rise one after another; --i = position (set by nth-child or inline style)
+   - .reveal     : rises when scrolled into view (CSS scroll-driven; browsers without support just show it)
+   - .scroll-progress : thin accent bar at the top that fills as you scroll */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop {
+  40% { transform: scale(1.05); }
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.page-enter {
+  animation: fade 280ms ease-out both;
+}
+.stagger > * {
+  animation: rise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms); /* bigger multiplier = slower cascade */
+}
+.stagger > :nth-child(2) { --i: 1; }
+.stagger > :nth-child(3) { --i: 2; }
+.stagger > :nth-child(4) { --i: 3; }
+.stagger > :nth-child(5) { --i: 4; }
+.stagger > :nth-child(6) { --i: 5; }
+.stagger > :nth-child(7) { --i: 6; }
+.stagger > :nth-child(8) { --i: 7; }
+.stagger > :nth-child(n + 9) { --i: 8; }
+
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%; /* fully visible once 35% of the way in */
+  }
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    animation: grow linear both;
+    animation-timeline: scroll(root);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 200ms, color 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0ms !important;
+  }
+  .scroll-progress { display: none; }
 }

@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Prompt Hub
 
-## Getting Started
+เว็บรวมผลงาน AI พร้อม prompt (Next.js 16 + Google Sheets + Vercel) เนื้อหาทั้งหมดแก้ใน Google Sheets
 
-First, run the development server:
+## เริ่มใช้งานบนเครื่อง
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000 (ยังไม่มี .env.local จะใช้ข้อมูลตัวอย่าง)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ต่อ Google Sheets
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. สร้าง Google Sheet 1 ไฟล์ มี 2 แท็บชื่อ `works` และ `profile`
+2. นำเข้า `sheet-template/works.csv` และ `sheet-template/profile.csv` (File → Import → Replace current sheet) เพื่อได้หัวคอลัมน์ครบ
+3. File → Share → Publish to web → เลือกแท็บ `works` + CSV → คัดลอกลิงก์ ทำซ้ำกับ `profile`
+4. คัดลอก `.env.example` เป็น `.env.local` แล้วใส่ลิงก์ทั้งสอง + `REVALIDATE_SECRET` + `NEXT_PUBLIC_SITE_URL`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+คอลัมน์ที่เพิ่มจากบรีฟ: `aspect` (เช่น `9:16`, `16:9`, `1:1`) ใช้บอกสัดส่วนรูป/วิดีโอ เว้นว่างได้ (YouTube Shorts = 9:16 อัตโนมัติ)
+แท็บ `profile` เพิ่ม key `intro` (ข้อความ Hero หน้าแรก) และ `x`
 
-## Learn More
+## อัปเดตเว็บ
 
-To learn more about Next.js, take a look at the following resources:
+- อัตโนมัติภายใน ~5 นาทีหลังแก้ชีต
+- ทันที: เปิด `/api/revalidate?secret=<REVALIDATE_SECRET>`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy (Vercel)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+push ขึ้น GitHub → Vercel → Add New Project → ใส่ Environment Variables 4 ตัวตาม `.env.example` → Deploy

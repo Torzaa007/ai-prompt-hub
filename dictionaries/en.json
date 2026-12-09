@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "siteName": "AI Prompt Hub",
+    "description": "AI work with the exact prompts, tools and settings used — copy any prompt and try it yourself."
+  },
+  "nav": {
+    "home": "Home",
+    "works": "Works",
+    "about": "About",
+    "skip": "Skip to content",
+    "switchLang": "Switch to Thai",
+    "toggleTheme": "Toggle dark/light theme"
+  },
+  "home": {
+    "viewAll": "Browse all works",
+    "aboutMe": "About",
+    "statWorks": "Works",
+    "statTools": "Tools",
+    "statUpdated": "Updated",
+    "featuredLabel": "Selected work",
+    "featuredTitle": "Featured",
+    "latestLabel": "Latest",
+    "latestTitle": "Latest work",
+    "seeAll": "View all →"
+  },
+  "works": {
+    "kicker": "Archive — {count} works",
+    "title": "All works",
+    "intro": "Search titles, tags or prompt text, then filter by type and AI tool.",
+    "searchPlaceholder": "Search titles, tags or prompt text",
+    "searchLabel": "Search works",
+    "sort": "Sort",
+    "newest": "Newest ↓",
+    "oldest": "Oldest ↑",
+    "type": "Type",
+    "tool": "Tool",
+    "tags": "Tags",
+    "all": "All",
+    "showing": "Showing {shown} of {total}",
+    "clear": "Clear filters",
+    "empty": "No works match. Try removing the search text or some filters.",
+    "loadMore": "Load more ({count})"
+  },
+  "types": {
+    "image": "Image",
+    "video": "Video",
+    "text": "Text"
+  },
+  "card": {
+    "copyPrompt": "Copy prompt",
+    "copied": "Copied",
+    "source": "Watch original"
+  },
+  "detail": {
+    "source": "Original post",
+    "sourceNote": "See the clip made with this prompt on the original post",
+    "sourceVideo": "Watch original",
+    "sourcePage": "Visit page",
+    "about": "About this work",
+    "prompt": "Prompt",
+    "negative": "Negative prompt",
+    "copy": "Copy",
+    "copied": "Copied",
+    "notes": "Notes on this prompt",
+    "gallery": "Gallery",
+    "details": "Details",
+    "tool": "Tool",
+    "version": "Version",
+    "settings": "Settings",
+    "category": "Category",
+    "date": "Date",
+    "client": "Client",
+    "role": "Role",
+    "personal": "Personal project",
+    "copyPrompt": "Copy prompt",
+    "shareLink": "Share link",
+    "linkCopied": "Link copied",
+    "previous": "← Previous",
+    "next": "Next →",
+    "relatedLabel": "Related",
+    "relatedTitle": "Related work",
+    "play": "Play video",
+    "videoNote": "{provider} · loads when played"
+  },
+  "about": {
+    "kicker": "About",
+    "servicesLabel": "Services",
+    "servicesTitle": "Services"
+  },
+  "notFound": {
+    "label": "Error 404",
+    "title": "Page not found",
+    "body": "The link may be mistyped, or this work was hidden or moved. Go back home or search all works.",
+    "home": "Back to home",
+    "works": "Browse all works"
+  },
+  "footer": {
+    "tagline": "Prompts free to use"
+  }
+}
