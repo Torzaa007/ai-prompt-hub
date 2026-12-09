@@ -41,6 +41,7 @@
 - ไม่ใส่ชื่อเครื่องมือ AI
 - ใช้คำว่า Prompt ทั้งเว็บ แต่ URL `/works` เหมือนเดิม
 - ปิดปุ่ม dev N (`devIndicators: false`)
+- โทนสว่างเป็นค่าเริ่มต้น ไม่ตามระบบ (`defaultTheme="light"`, `enableSystem={false}`)
 
 ## ค่าที่ผมเลือกเอง (ผู้ใช้ยังไม่ได้ยืนยัน)
 - เลือกหลายแท็ก = AND, URL `?tag=a,b`

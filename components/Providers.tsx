@@ -1,5 +1,6 @@
 "use client";
-// Theme: follows the OS by default (system), toggled by ThemeToggle, stored in localStorage by next-themes.
+// Theme: light by default (user decision, ignores the OS setting); the header button switches to dark and
+// next-themes remembers that choice in localStorage.
 import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 
@@ -10,7 +11,7 @@ const scriptProps = typeof window === "undefined" ? undefined : ({ type: "applic
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange scriptProps={scriptProps}>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange scriptProps={scriptProps}>
       {children}
     </ThemeProvider>
   );
